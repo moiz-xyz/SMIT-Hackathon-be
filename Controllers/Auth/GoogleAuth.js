@@ -21,7 +21,7 @@
           email: user.email,
         },process.env.SECRET_KEY) 
     
-
+const frontendURL = process.env.FRONTEND_URL
 return res.send(`
   <script>
     const token = ${JSON.stringify(token)};
@@ -34,7 +34,7 @@ return res.send(`
 
     window.opener.postMessage(
       { token, user },
-      "http://localhost:5173"
+      ${frontendURL}
     );
     window.close();
   </script>
