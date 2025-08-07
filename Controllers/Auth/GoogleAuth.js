@@ -34,7 +34,7 @@ return res.send(`
 
     window.opener.postMessage(
       { token, user },
-      ${frontendURL}
+      "${frontendURL}"
     );
     window.close();
   </script>
