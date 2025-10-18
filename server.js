@@ -1,6 +1,6 @@
 import express from "express";
 import "dotenv/config";
-import router from "./routes/routes.js";
+import userRoutes from "./routes/user.js"
 import connectDB from "./config/db.js";
 import cors from "cors";
 import passport from "passport";
@@ -33,7 +33,7 @@ app.use(passport.initialize());
 app.use(passport.session()); 
 
 // Routes
-app.use("/api", router);
+app.use("/api", userRoutes);
 
 app.get("/", (req, res) => {
   res.send("Server is running");
